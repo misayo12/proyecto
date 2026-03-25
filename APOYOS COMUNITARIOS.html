@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprende Más - Donaciones y Apoyos</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="/ods/demo/diseño.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <span class="logo-bold"><img src="logo.png" alt="Logo UTSC" width="200"></span>
+        </div>
+    <nav>
+<a href="/ods/demo/index.html">Inicio</a>
+            <a href="/ods/demo/Cursos/cursos.html">Cursos gratuitos</a>
+            <a href="/ods/demo/apoyoescolar.html">Prevencion para el abandono escolar</a>
+            <a href="APOYOS COMUNITARIOS.html">Donaciones y apotos comunitarios</a>
+            <a href="/ods/demo/CEG.html" class="btn-donar-nav">Centros educativos gratuitos</a>
+    </nav>
+    </header>
+
+    <section class="hero-red">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Busca útiles, alimentos o centros...">
+            <button class="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+    </section>
+
+    <main class="section">
+        <h2 class="section-title">Donaciones y Apoyos Comunitarios</h2>
+        <p>Impulsando la <b>Educación Inclusiva y Equitativa (ODS 4)</b> para reducir el abandono escolar.</p>
+        
+        <div class="cards" id="donationsGrid">
+            <div class="card" data-title="útiles escolares">
+                <div class="icon-circle"><i class="fas fa-pencil-alt"></i></div>
+                <h3>Útiles Escolares</h3>
+                <p>Kits de materiales para estudiantes que los necesitan para seguir estudiando.</p>
+                <button class="btn-card" data-type="Útiles Escolares">Inscribirse / Donar</button>
+            </div>
+
+            <div class="card" data-title="apoyo alimentario desayunos">
+                <div class="icon-circle"><i class="fas fa-apple-alt"></i></div>
+                <h3>Apoyo Alimentario</h3>
+                <p>Programas de desayunos para mejorar la calidad de vida de las familias vulnerables.</p>
+                <button class="btn-card" data-type="Apoyo Alimentario">Inscribirse / Donar</button>
+            </div>
+
+            <div class="card" data-title="uniformes calzado">
+                <div class="icon-circle"><i class="fas fa-tshirt"></i></div>
+                <h3>Uniformes</h3>
+                <p>Donación de calzado y ropa para fomentar la permanencia escolar.</p>
+                <button class="btn-card" data-type="Uniformes">Inscribirse / Donar</button>
+            </div>
+        </div>
+
+        <section class="map-area" style="margin-top: 40px;">
+            <h3>Ubicación de Centros Educativos Gratuitos</h3>
+            <div id="map"></div>
+        </section>
+    </main>
+
+    <div id="donationModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle"></h3>
+            <div id="selectionButtons">
+                <p>¿Qué acción deseas realizar?</p>
+                <button onclick="showForm('inscribir')" class="btn-card">Inscribirme</button>
+                <button onclick="showForm('donar')" class="btn-card">Donar</button>
+            </div>
+
+            <form id="formInscribir" style="display: none; margin-top: 20px;">
+                <h4>Solicitud de Apoyo</h4>
+                <input type="text" id="nameInscribir" placeholder="Nombre completo">
+                <span class="error-msg" id="errNameInsc">El nombre es obligatorio.</span>
+                
+                <input type="email" id="emailInscribir" placeholder="Correo electrónico">
+                <span class="error-msg" id="errEmailInsc">Ingresa un correo válido.</span>
+                
+                <textarea id="reasonInscribir" placeholder="¿Por qué necesitas este apoyo?" rows="3" style="width:100%; border-radius:10px; padding:10px; border:1px solid #ccc; margin: 10px 0;"></textarea>
+                <span class="error-msg" id="errReasonInsc">Describe tu necesidad escolar.</span>
+                
+                <button type="submit" class="btn-card">Enviar Solicitud</button>
+            </form>
+
+            <form id="formDonar" style="display: none; margin-top: 20px;">
+                <h4>Formulario de Donación</h4>
+                <input type="text" id="nameDonar" placeholder="Nombre del donante">
+                <span class="error-msg" id="errNameDonar">El nombre es obligatorio.</span>
+                
+                <input type="email" id="emailDonar" placeholder="Correo de contacto">
+                <span class="error-msg" id="errEmailDonar">Ingresa un correo válido.</span>
+                
+                <select id="itemDonar" style="width:100%; padding:10px; border-radius:10px; margin: 10px 0;">
+                    <option value="">Selecciona qué donarás...</option>
+                    <option value="material">Material Escolar</option>
+                    <option value="alimento">Despensas/Alimentos</option>
+                    <option value="tiempo">Tutoría Voluntaria</option>
+                </select>
+                <span class="error-msg" id="errItemDonar">Selecciona una opción.</span>
+                
+                <button type="submit" class="btn-card">Confirmar Donación</button>
+            </form>
+
+            <form id="formDonarDinero" style="display: none; margin-top: 20px;">
+                <h4>Donación Económica</h4>
+                <p style="font-size: 14px; color: #666;">Tu aporte ayuda a financiar programas sociales.</p>
+                
+                <input type="number" id="montoDonar" placeholder="Monto a donar ($)">
+                <span class="error-msg" id="errMonto">Ingresa un monto válido mayor a 0.</span>
+                
+                <input type="text" id="tarjetaDonar" placeholder="Número de tarjeta (16 dígitos)">
+                <span class="error-msg" id="errTarjeta">Ingresa los 16 dígitos de la tarjeta.</span>
+                
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="expiraDonar" placeholder="MM/AA" style="width: 50%;">
+                    <input type="text" id="cvvDonar" placeholder="CVV" style="width: 50%;">
+                </div>
+                <span class="error-msg" id="errPago">Verifica la fecha y el CVV.</span>
+                
+                <button type="submit" class="btn-card">Confirmar Transacción</button>
+            </form>
+
+            <button id="closeModal" class="btn-white" style="margin-top: 15px; border: 1px solid #a52a2a; color: #a52a2a;">Cerrar</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/ods/demo/app.js"></script>
+</body>
+</html>

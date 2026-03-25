@@ -1,0 +1,181 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    background-color: #9f2d2d;
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.navbar nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+.btn-donar {
+    background-color: white;
+    color: #9f2d2d;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* ================= BUSCADOR ================= */
+.buscador {
+    background-color: #9f2d2d;
+    padding: 50px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.buscador-box {
+    background-color: white;
+    border-radius: 30px;
+    display: flex;
+    width: 400px;
+}
+
+.buscador-box input {
+    border: none;
+    padding: 15px;
+    flex: 1;
+    border-radius: 30px;
+    outline: none;
+}
+
+.buscador-box button {
+    border: none;
+    background-color: #b04a4a;
+    color: white;
+    padding: 0 20px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+/* ================= APOYO ESCOLAR ================= */
+.apoyo-escolar {
+    background-color: #f2f2f2;
+    padding: 50px 80px;
+    text-align: center;
+}
+
+.apoyo-escolar h2 {
+    margin-bottom: 15px;
+}
+
+.intro {
+    color: #000000;
+    margin-bottom: 50px;
+}
+
+/* ================= TITULOS ROJOS ================= */
+.formulario h2,
+.beneficios h3, 
+.apoyo-escolar h1{
+    color: #9f2d2d;
+}
+
+/* ================= FORMULARIO CORREGIDO ================= */
+.formulario {
+    background-color: white;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 500px;
+    margin: 0 auto 50px;
+    transition: all 0.3s ease;
+}
+
+/* 1. Cuando el formulario está activo (hover o focus) */
+.formulario:hover,
+.formulario:focus-within {
+    background-color: #9f2d2d;
+}
+
+/* 2. Cambiar Título (h2) y Checkbox a BLANCO en hover */
+.formulario:hover h2,
+.formulario:focus-within h2,
+.formulario:hover .checkbox,
+.formulario:focus-within .checkbox {
+    color: white !important; /* Forzamos el blanco sobre el rojo */
+}
+
+.formulario form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 3. Inputs: Mantenerlos legibles */
+.formulario input,
+.formulario select {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    background-color: white; /* Siempre fondo blanco por defecto */
+    color: #333; /* Siempre letra oscura para que se vea */
+    transition: all 0.3s ease;
+}
+
+/* 4. Cuando el usuario hace CLIC en un input (Focus) */
+.formulario input:focus,
+.formulario select:focus {
+    outline: none;
+    background-color: #ffffff; /* Mantenemos fondo blanco al escribir */
+    color: #000000; /* Letra negra para que no se pierda */
+    border: 2px solid #9f2d2d;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+}
+
+/* 5. Placeholder: Para que se vea bien en ambos estados */
+.formulario input::placeholder {
+    color: #888;
+}
+
+/* 6. Botón: Invertir colores en hover para que destaque */
+.formulario button {
+    background-color: #9f2d2d;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.formulario:hover button,
+.formulario:focus-within button {
+    background-color: white;
+    color: #9f2d2d;
+}
+
+.formulario button:hover {
+    transform: scale(1.05);
+    background-color: #f2f2f2;
+}
+
+/* ================= ANIMACIÓN ================= */
+@keyframes borde {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}

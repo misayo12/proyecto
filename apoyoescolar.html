@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prevención Abandono Escolar</title>
+
+<link rel="stylesheet" href="/ods/demo/diseño.css">
+
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Aprende Más</div>
+    <nav>
+<a href="/ods/demo/index.html">Inicio</a>
+            <a href="/ods/demo/Cursos/cursos.html">Cursos gratuitos</a>
+            <a href="/ods/demo/apoyoescolar.html">Prevencion para el abandono escolar</a>
+            <a href="APOYOS COMUNITARIOS.html">Donaciones y apotos comunitarios</a>
+            <a href="/ods/demo/CEG.html" class="btn-donar-nav">Centros educativos gratuitos</a>
+    </nav>
+</header>
+
+<section class="apoyo-escolar">
+
+    <h1>Prevención del Abandono Escolar</h1>
+    <p class="intro">Apoyo educativo gratuito para estudiantes en riesgo.</p>
+
+    <div class="cards"> <!-- 🔥 ESTE ES EL QUE TE FALTABA -->
+
+        <div class="card">
+            <h3>Refuerzo Académico</h3>
+            <p>Clases personalizadas.</p>
+            <button onclick="abrirApoyoModal('Clases Personalizadas')">Solicitar apoyo</button>
+        </div>
+
+        <div class="card">
+            <h3>Orientación Escolar</h3>
+            <p>Mejora hábitos de estudio.</p>
+            <button>Solicitar apoyo</button>
+        </div>
+
+        <div class="card">
+            <h3>Apoyo Psicoeducativo</h3>
+            <p>Acompañamiento emocional.</p>
+            <button>Solicitar apoyo</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MODAL -->
+<div id="apoyoModal" class="modal">
+  <div class="modal-content">
+
+    <h3 id="apoyoTitulo"></h3>
+
+    <form id="formApoyo">
+
+      <input type="text" id="nombreApoyo" placeholder="Nombre del estudiante">
+      <span class="error" id="errNombre">Nombre requerido</span>
+
+      <input type="number" id="edadApoyo" placeholder="Edad">
+      <span class="error" id="errEdad">Edad requerida</span>
+
+      <select id="nivelApoyo">
+        <option value="">Nivel educativo</option>
+        <option>Primaria</option>
+        <option>Secundaria</option>
+        <option>Bachillerato</option>
+      </select>
+      <span class="error" id="errNivel">Selecciona nivel</span>
+
+      <input type="text" id="materiaApoyo" placeholder="Materia con dificultad">
+
+      <label>
+        <input type="checkbox" id="abandonoApoyo">
+        He pensado en dejar la escuela
+      </label>
+
+      <button type="submit">Enviar solicitud</button>
+
+    </form>
+
+    <button onclick="cerrarApoyoModal()">Cerrar</button>
+
+  </div>
+</div>
+
+<script src="/ods/demo/app.js"></script>
+
+</body>
+</html>

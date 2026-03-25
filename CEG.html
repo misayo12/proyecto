@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprende Más - Centros Educativos Gratuitos</title>
+
+<link rel="stylesheet" href="/ods/demo/diseño.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+<span class="logo-bold">A</span>prende Más
+</div>
+
+    <nav>
+<a href="/ods/demo/index.html">Inicio</a>
+            <a href="/ods/demo/Cursos/cursos.html">Cursos gratuitos</a>
+            <a href="/ods/demo/apoyoescolar.html">Prevencion para el abandono escolar</a>
+            <a href="APOYOS COMUNITARIOS.html">Donaciones y apotos comunitarios</a>
+            <a href="/ods/demo/CEG.html" class="btn-donar-nav">Centros educativos gratuitos</a>
+    </nav>
+
+</header>
+
+
+<section class="hero-red">
+
+<div class="search-box">
+
+<input type="text" placeholder="Busca centros educativos gratuitos o programas de aprendizaje">
+
+<button class="search-btn">
+<i class="fas fa-search"></i>
+</button>
+
+</div>
+
+</section>
+
+
+<main class="container">
+
+<h2 class="section-title">Zona de Centros Educativos Gratuitos</h2>
+
+
+<div class="cards">
+
+<div class="card">
+<div class="icon-circle"><i class="fas fa-book"></i></div>
+<h3>Biblioteca Comunitaria</h3>
+<p>Espacio gratuito para lectura, investigación y apoyo escolar para estudiantes.</p>
+<button class="btn-card">Ver Información</button>
+</div>
+
+<div class="card">
+<div class="icon-circle"><i class="fas fa-laptop"></i></div>
+<h3>Centro de Aprendizaje Digital</h3>
+<p>Acceso a computadoras e internet para estudiar.</p>
+<button class="btn-card">Ver Información</button>
+</div>
+
+<div class="card">
+<div class="icon-circle"><i class="fas fa-school"></i></div>
+<h3>Escuela Pública Comunitaria</h3>
+<p>Educación gratuita para niños y jóvenes.</p>
+<button class="btn-card">Ver Información</button>
+</div>
+
+<div class="card">
+<div class="icon-circle"><i class="fas fa-chalkboard-teacher"></i></div>
+<h3>Talleres Educativos</h3>
+<p>Clases gratuitas de matemáticas y lectura.</p>
+<button class="btn-card">Ver Información</button>
+</div>
+
+<div class="card">
+<div class="icon-circle"><i class="fas fa-language"></i></div>
+<h3>Centro de Idiomas Comunitario</h3>
+<p>Cursos gratuitos de inglés y otros idiomas.</p>
+<button class="btn-card">Ver Información</button>
+</div>
+
+<div class="card">
+<div class="icon-circle"><i class="fas fa-graduation-cap"></i></div>
+<h3>Programas de Alfabetización</h3>
+<p>Programas para aprender a leer y escribir.</p>
+<button class="btn-card">Ver Información</button>
+</div>
+
+</div>
+
+
+<section class="form-promo">
+
+<h3>¿Buscas un centro educativo gratuito?</h3>
+
+<p>Consulta los centros educativos disponibles en tu comunidad.</p>
+
+<button class="btn-white">Buscar Centros</button>
+
+</section>
+
+
+<!-- UNIVERSIDADES -->
+
+<section class="universidades">
+
+<h2 class="section-title">Universidades y Cursos Gratuitos</h2>
+
+<div class="grid-donaciones">
+
+<div class="card-apoyo">
+<div class="icon-circle"><i class="fas fa-university"></i></div>
+<h3>Universidades Públicas</h3>
+<p>Instituciones educativas con programas accesibles.</p>
+<button class="btn-card" onclick="mostrarCursos('universidades')">Explorar</button>
+</div>
+
+<div class="card-apoyo">
+<div class="icon-circle"><i class="fas fa-globe"></i></div>
+<h3>Cursos en Línea</h3>
+<p>Plataformas con cursos gratuitos.</p>
+<button class="btn-card" onclick="mostrarCursos('online')">Explorar</button>
+</div>
+
+<div class="card-apoyo">
+<div class="icon-circle"><i class="fas fa-certificate"></i></div>
+<h3>Certificaciones Gratuitas</h3>
+<p>Programas para obtener certificados.</p>
+<button class="btn-card" onclick="mostrarCursos('certificados')">Explorar</button>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- MAPA -->
+
+<section class="mapa">
+
+<h2 class="section-title">Centros Educativos Cercanos</h2>
+
+<div class="map-container">
+
+<iframe
+src="https://maps.google.com/maps?q=Universidad%20Tecnologica%20Santa%20Catarina&t=&z=16&ie=UTF8&iwloc=&output=embed"
+width="100%"
+height="400"
+style="border:0;"
+allowfullscreen=""
+loading="lazy">
+</iframe>
+
+</div>
+
+<div style="margin-top:20px;">
+<button class="btn-card" onclick="window.open('https://maps.app.goo.gl/Uri6D1roXKqho66h9')">
+Ver la universidad en Google Maps
+</button>
+</div>
+
+</section>
+
+</main>
+
+
+<!-- MODAL -->
+<div class="modal" id="modalCursos">
+<div class="modal-content">
+<h3 id="tituloCursos">Cursos</h3>
+<ul id="listaCursos"></ul>
+<button class="close-btn" onclick="cerrarModal()">Cerrar</button>
+</div>
+</div>
+
+
+<script>
+function mostrarCursos(tipo){
+let titulo = document.getElementById("tituloCursos");
+let lista = document.getElementById("listaCursos");
+lista.innerHTML="";
+if(tipo === "universidades"){
+titulo.innerText="Programas Universitarios";
+lista.innerHTML=`
+<li>Ingeniería en Sistemas</li>
+<li>Administración</li>
+<li>Ingeniería Industrial</li>
+<li>Desarrollo de Software</li>
+`;
+}
+
+if(tipo === "online"){
+titulo.innerText="Cursos en Línea";
+
+lista.innerHTML=`
+<li>Programación Web</li>
+<li>Diseño Gráfico</li>
+<li>Marketing Digital</li>
+<li>Excel Avanzado</li>
+`;
+}
+
+if(tipo === "certificados"){
+titulo.innerText="Certificaciones Gratuitas";
+
+lista.innerHTML=`
+<li>Certificación Google Analytics</li>
+<li>Certificación Desarrollo Web</li>
+<li>Certificación Soporte Técnico</li>
+`;
+}
+
+document.getElementById("modalCursos").style.display="flex";
+
+}
+
+function cerrarModal(){
+document.getElementById("modalCursos").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
