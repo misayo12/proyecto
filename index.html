@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprende Más | ODS 4</title>
+<link rel="stylesheet" href="diseño.css">
+<script src="app.js"></script>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <span class="logo-bold">
+            <img src="logo.png" alt="Aprende Más" width="200">
+        </span>
+    </div>
+    <nav>
+<a href="/ods/demo/index.html">Inicio</a>
+            <a href="/ods/demo/Cursos/cursos.html">Cursos gratuitos</a>
+            <a href="/ods/demo/apoyoescolar.html">Prevencion para el abandono escolar</a>
+            <a href="APOYOS COMUNITARIOS.html">Donaciones y apotos comunitarios</a>
+            <a href="/ods/demo/CEG.html" class="btn-donar-nav">Centros educativos gratuitos</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Educación de Calidad para Todos</h1>
+    <p class="hero-sub">
+        Contribuyendo al cumplimiento del Objetivo de Desarrollo Sostenible 4
+    </p>
+
+    <div class="search-container">
+        <input type="text" class="search-box" placeholder="Buscar cursos...">
+        <button class="search-btn">Buscar</button>
+    </div>
+</section>
+
+<!-- IMPACTO ODS -->
+<section class="impacto">
+    <div class="impacto-content">
+        <h2>Comprometidos con la ODS 4</h2>
+        <p>
+            Garantizar una educación inclusiva, equitativa y de calidad 
+            y promover oportunidades de aprendizaje durante toda la vida.
+        </p>
+
+        <div class="estadisticas">
+            <div class="stat">
+                <h3>+1,200</h3>
+                <span>Estudiantes beneficiados</span>
+            </div>
+
+            <div class="stat">
+                <h3>25+</h3>
+                <span>Cursos gratuitos</span>
+            </div>
+
+            <div class="stat">
+                <h3>15</h3>
+                <span>Comunidades apoyadas</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CURSOS -->
+<section class="section">
+    <h2>Nuestros Cursos</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Educación Primaria</h3>
+            <p>Refuerzo académico para nivel básico.</p>
+            <button>Inscribirse</button>
+        </div>
+
+        <div class="card">
+            <h3>Artes y Cultura</h3>
+            <p>Desarrolla creatividad y talento artístico.</p>
+            <button>Inscribirse</button>
+        </div>
+
+        <div class="card">
+            <h3>Matemáticas</h3>
+            <p>Lógica, álgebra y resolución de problemas.</p>
+            <button>Inscribirse</button>
+        </div>
+    </div>
+</section>
+
+<!-- REGISTRO -->
+<section class="section registro-section">
+
+<h2>Únete a Nuestra Comunidad</h2>
+
+<p class="hero-sub">
+Crea una cuenta o inicia sesión para acceder a cursos gratuitos,
+inscribirte en programas educativos y formar parte de nuestra comunidad.
+</p>
+
+<div class="registro-botones">
+
+<a href="/ods/demo/login.html" class="btn-login">
+Iniciar sesión
+</a>
+
+<a href="/ods/demo/registro.html" class="btn-registro">
+Crear cuenta
+</a>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3>Aprende Más</h3>
+
+    <div class="footer-links">
+        <a href="#">Inicio</a>
+        <a href="#">Cursos</a>
+        <a href="#">Contacto</a>
+        <a href="#">Términos y Condiciones</a>
+    </div>
+
+    <p>© 2026 Aprende Más. Contribuyendo a la ODS 4.</p>
+</footer>
+
+<script>
+function registrar() {
+
+    const nombre = document.getElementById("regNombre").value;
+    const correo = document.getElementById("regCorreo").value;
+    const password = document.getElementById("regPassword").value;
+    const mensaje = document.getElementById("mensajeRegistro");
+
+    if (!nombre || !correo || !password) {
+        mensaje.innerText = "Completa todos los campos";
+        mensaje.style.color = "red";
+        return;
+    }
+
+    fetch("http://localhost:8080/usuarios", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            nombre: nombre,
+            correo: correo,
+            password: password
+        })
+    })
+    .then(response => response.text())
+    .then(data => {
+        mensaje.style.color = "green";
+        mensaje.innerText = "Usuario registrado correctamente ✅";
+
+        document.getElementById("regNombre").value = "";
+        document.getElementById("regCorreo").value = "";
+        document.getElementById("regPassword").value = "";
+    })
+    .catch(error => {
+        mensaje.style.color = "red";
+        mensaje.innerText = "Error al registrar";
+    });
+}
+</script>
+
+</body>
+</html>
